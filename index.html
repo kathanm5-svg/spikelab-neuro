@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpikeLab — Hodgkin–Huxley Neuron &amp; STDP Plasticity Simulator | NeuroQuest</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">SL</div>
+      <div>
+        <h1>SpikeLab <span class="badge">NeuroQuest · Computational Neuroscience</span></h1>
+        <p class="subtitle">Real 4-Variable Hodgkin–Huxley RK4 Action Potential Solver, Ion-Channel Pharmacology &amp; STDP Plasticity</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-sec" data-preset="healthy">Healthy Neuron</button>
+      <button type="button" class="btn-sec" data-preset="ttx">TTX (Na⁺ Block)</button>
+      <button type="button" class="btn-sec" data-preset="ms">Demyelination (MS)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls card">
+      <label>Injected Current I<sub>ext</sub>: <strong id="vI">12.0 μA/cm²</strong>
+        <input type="range" id="sI" min="0" max="30" step="0.5" value="12" />
+      </label>
+      <label>Na⁺ Conductance g<sub>Na</sub>: <strong id="vNa">120 mS/cm²</strong>
+        <input type="range" id="sNa" min="10" max="150" step="5" value="120" />
+      </label>
+      <label>K⁺ Conductance g<sub>K</sub>: <strong id="vK">36 mS/cm²</strong>
+        <input type="range" id="sK" min="5" max="60" step="1" value="36" />
+      </label>
+      <label>Leak Conductance g<sub>L</sub> (Demyelination): <strong id="vL">0.30 mS/cm²</strong>
+        <input type="range" id="sL" min="0.1" max="3.0" step="0.1" value="0.3" />
+      </label>
+    </div>
+
+    <section class="kpi-strip">
+      <div class="kpi-card accent"><span>Action Potentials (50 ms)</span><strong id="kSpikes">0</strong></div>
+      <div class="kpi-card"><span>Peak Voltage V<sub>max</sub></span><strong id="kVmax">-- mV</strong></div>
+      <div class="kpi-card"><span>Firing Rate</span><strong id="kHz">-- Hz</strong></div>
+      <div class="kpi-card"><span>Physiological Regime</span><strong id="kState">--</strong></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <h2>Membrane Voltage Oscilloscope V(t) (RK4 ODE)</h2>
+          <span class="muted">dt = 0.05 ms · 50 ms window</span>
+        </div>
+        <canvas id="scopeCanvas" width="600" height="270" role="img" aria-label="Hodgkin-Huxley membrane voltage trace"></canvas>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>STDP Synaptic Plasticity Curve (Δw vs Δt)</h2>
+          <span class="muted">Pre-before-Post → LTP · Post-before-Pre → LTD</span>
+        </div>
+        <canvas id="stdpCanvas" width="520" height="270" role="img" aria-label="STDP Hebbian learning window"></canvas>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px;">
+      <h3>Scientific Model &amp; Educational Note</h3>
+      <p class="muted" style="margin-top:6px;">
+        Integrates the classical Hodgkin–Huxley (1952) squid giant axon equations: <code>C_m dV/dt = I_ext - g_Na m³h(V-E_Na) - g_K n⁴(V-E_K) - g_L(V-E_L)</code> via 4th-order Runge–Kutta (RK4). Educational computational model — not a clinical diagnostic tool.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
